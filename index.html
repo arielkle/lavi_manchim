@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מדריך למנחה</title>
+<meta name="description" content="מדריך קצר למנחים בהשתלמות ״לומדים להוביל למידה עצמאית בעידן הבינה המלאכותית״: מבנה הנושאים, ולכל שיעור השם, המטרה ומה המשתלמים מגישים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap">
+<style>
+/* VOICE: a calm facilitator's handbook, the same course notebook as the lessons, softened to pastel
+   IDEA: a facilitator understands each lesson in ten seconds: name, goal, what arrives in Classroom
+   PICTURE: the twelve-lesson route as a row of pastel stops, each unit its own colour, lessons opening in place
+   COLOUR and TYPE: four pastel unit tints (sky, mint, peach, lavender) on warm paper; Frank Ruhl Libre headings, Assistant body
+   LAYOUT: header, route strip, unit filter, unit sections with lesson cards, facilitator notes */
+:root{
+ --display:'Frank Ruhl Libre',Georgia,serif;--body:'Assistant',system-ui,sans-serif;
+ --bg:#fbf8f4;--surface:#fff;--ink:#34302b;--muted:#6f6860;--line:#ece4da;
+ --u1:#4a78b0;--u1-soft:#e7f0fb;--u1-mid:#cfe0f5;
+ --u2:#2e8572;--u2-soft:#e3f4ef;--u2-mid:#c6e8de;
+ --u3:#b0652a;--u3-soft:#fcebdc;--u3-mid:#f6d5b8;
+ --u4:#7a63ad;--u4-soft:#efeafa;--u4-mid:#ddd3f2;
+ --rose-soft:#fbe9ee;--rose:#a54a63;
+ --radius:16px;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#1b1a1f;--surface:#24232a;--ink:#efeae4;--muted:#b3aba2;--line:#38363f;
+ --u1:#9cc2ef;--u1-soft:#22303f;--u1-mid:#2e4157;
+ --u2:#8fd8c4;--u2-soft:#1f3631;--u2-mid:#294a42;
+ --u3:#f2b783;--u3-soft:#3a2a1e;--u3-mid:#4f3826;
+ --u4:#c5b3ef;--u4-soft:#2c2640;--u4-mid:#3c3458;
+ --rose-soft:#3a2229;--rose:#f0a3b6;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:26px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--u4);outline-offset:2px;border-radius:8px}
+
+header{display:flex;flex-direction:column;gap:10px;padding:26px 26px 22px;border-radius:22px;
+ background:linear-gradient(135deg,var(--u1-soft),var(--u2-soft) 38%,var(--u3-soft) 70%,var(--u4-soft));border:1px solid var(--line)}
+.eyebrow{font-weight:800;font-size:14px;color:var(--muted);letter-spacing:.02em}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.15}
+.lead{max-width:60ch;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.facts span{background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+
+h2{font-family:var(--display);font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.2}
+.sec-head{display:flex;flex-direction:column;gap:4px}
+.sec-head p{color:var(--muted)}
+
+/* route strip */
+.route{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.stops{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;position:relative}
+.stop{border:0;background:var(--c-soft);border-radius:12px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,background .15s}
+.stop .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--surface);color:var(--c);border:2px solid var(--c)}
+.stop small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.stop:hover:not(:disabled){transform:translateY(-2px);background:var(--c-mid)}
+.stop:disabled{cursor:default;opacity:.65}
+.stop:disabled .n{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--c-mid);border:2px solid var(--c)}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.tab[aria-pressed="true"]{background:var(--c-mid,var(--ink));border-color:var(--c,var(--ink));color:var(--ink)}
+.tab[data-u="all"][aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.linkbtn{border:0;background:none;font-weight:700;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* unit section */
+.unit{border-radius:20px;background:var(--c-soft);padding:20px;display:flex;flex-direction:column;gap:14px;border:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.unit-head{display:flex;gap:14px;align-items:flex-start}
+.badge{flex:none;width:52px;height:52px;border-radius:16px;background:var(--c);color:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:26px}
+.unit-head h2{color:var(--ink)}
+.unit-head .meta{font-size:14.5px;color:var(--muted);font-weight:700}
+.unit-head p.what{margin-top:4px}
+.lessons{display:flex;flex-direction:column;gap:10px}
+.lesson{background:var(--surface);border-radius:14px;border:1px solid var(--line);overflow:hidden;scroll-margin-top:16px}
+.lesson.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--c-mid)}}
+.l-btn{width:100%;border:0;background:none;text-align:right;display:flex;align-items:center;gap:14px;padding:14px 16px}
+.l-num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c-soft);color:var(--c);display:grid;place-items:center;font-weight:900;font-size:18px}
+.l-titles{flex:1;min-width:0;display:flex;flex-direction:column}
+.l-titles b{font-size:18px;line-height:1.35}
+.l-titles span{font-size:14.5px;color:var(--muted)}
+.chev{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c-soft);color:var(--c);font-weight:900;transition:transform .2s}
+.lesson[data-open="true"] .chev{transform:rotate(180deg)}
+.l-body{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l-body[hidden]{display:none}
+.box{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.box h3{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.box.goal{background:var(--c-soft)}
+.box.sub{background:color-mix(in srgb,var(--c-soft) 45%,var(--surface));border:1.5px dashed var(--c-mid)}
+.box.paste{grid-column:1/-1;background:var(--rose-soft);flex-direction:row;align-items:flex-start;gap:10px}
+.box.paste b{color:var(--rose)}
+.box ul{padding-inline-start:18px;display:flex;flex-direction:column;gap:2px}
+.task{display:inline-block;font-weight:800;background:var(--c-mid);border-radius:8px;padding:0 8px}
+.note{font-size:14px;color:var(--muted)}
+
+.soon{background:var(--surface);border:1.5px dashed var(--c);border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-weight:700}
+
+/* flow */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:14px}
+.chain{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding-bottom:4px}
+.ch{flex:1 0 128px;border-radius:12px;padding:10px 12px;background:var(--c-soft);display:flex;flex-direction:column;gap:2px}
+.ch b{font-size:14px;color:var(--c)}
+.ch span{font-size:14px;line-height:1.4}
+.arrow{flex:none;align-self:center;color:var(--muted);font-weight:900}
+
+/* notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ncard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px}
+.ncard .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--c-soft);color:var(--c);font-weight:900}
+.ncard b{display:block;margin-bottom:2px}
+.ncard p{font-size:15.5px;color:var(--muted)}
+.foot{text-align:center;font-size:13.5px;color:var(--muted)}
+
+.c1{--c:var(--u1);--c-soft:var(--u1-soft);--c-mid:var(--u1-mid)}
+.c2{--c:var(--u2);--c-soft:var(--u2-soft);--c-mid:var(--u2-mid)}
+.c3{--c:var(--u3);--c-soft:var(--u3-soft);--c-mid:var(--u3-mid)}
+.c4{--c:var(--u4);--c-soft:var(--u4-soft);--c-mid:var(--u4-mid)}
+.c0{--c:var(--muted);--c-soft:color-mix(in srgb,var(--line) 55%,var(--surface));--c-mid:var(--line)}
+
+@media (max-width:720px){
+ .wrap{padding:16px 12px 40px;gap:20px}
+ header{padding:20px 18px}
+ .stops{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .l-body{grid-template-columns:1fr}
+ .notes{grid-template-columns:1fr}
+ .unit{padding:14px}
+ .badge{width:44px;height:44px;font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="eyebrow">מדריך למנחה · לומדים להוביל למידה עצמאית בעידן הבינה המלאכותית</span>
+ <h1>מה עושים בכל שיעור?</h1>
+ <p class="lead">ההשתלמות כוללת 12 שיעורים א־סינכרוניים ב־Google Classroom, בארבעה נושאים. לחצו על שיעור כדי לראות את המטרה שלו ומה המשתלמים מגישים.</p>
+ <div class="facts"><span>12 שיעורים</span><span>4 נושאים</span><span>כ־45 דקות לשיעור</span><span>הגשה ב־Classroom בסוף כל שיעור</span></div>
+</header>
+
+<section class="route" aria-labelledby="routeH">
+ <div class="sec-head"><h2 id="routeH">מסלול ההשתלמות</h2><p>לחצו על מספר שיעור כדי לקפוץ אליו.</p></div>
+ <div class="stops" id="stops"></div>
+ <div class="legend" id="legend"></div>
+</section>
+
+<div class="toolbar">
+ <div class="tabs" id="tabs" role="group" aria-label="סינון לפי נושא"></div>
+ <button class="linkbtn" id="toggleAll">פתיחת כל השיעורים</button>
+</div>
+
+<div id="units" style="display:flex;flex-direction:column;gap:18px"></div>
+
+<section class="flow" aria-labelledby="flowH">
+ <div class="sec-head"><h2 id="flowH">איך התוצרים עוברים משיעור לשיעור</h2><p>משיעור 4 ואילך המשתלם בונה מסלול אחד שהולך ומתפתח. בתחילת כל שיעור הוא מדביק את מה שהגיש בשיעור הקודם, והאפליקציה ממלאת ממנו את השדות.</p></div>
+ <div class="chain" id="chain"></div>
+</section>
+
+<section aria-labelledby="notesH" style="display:flex;flex-direction:column;gap:12px">
+ <div class="sec-head"><h2 id="notesH">דגשים למנחה</h2></div>
+ <div class="notes">
+  <div class="ncard c1"><span class="ic" aria-hidden="true">⧉</span><div><b>הכפתורים רק מעתיקים</b><p>כפתורי ההעתקה באפליקציה לא שולחים דבר. ההגשה נעשית רק ב־Classroom. אם חסרה הגשה, ייתכן שהמשתלם העתיק ולא הגיש.</p></div></div>
+  <div class="ncard c2"><span class="ic" aria-hidden="true">↺</span><div><b>ההגשה היא חומר הגלם לשיעור הבא</b><p>בשיעורים 5–9 המשתלם מדביק את ההגשה הקודמת ולוחץ ״מילוי אוטומטי מהטקסט״. לכן חשוב שההגשות יהיו שלמות וזמינות לו.</p></div></div>
+  <div class="ncard c3"><span class="ic" aria-hidden="true">!</span><div><b>כשהמילוי האוטומטי לא מזהה</b><p>הוא מזהה רק טקסט שהועתק באפליקציה של השיעור הקודם. טקסט שנערך, או תשובה של בינה מלאכותית, לא יזוהו. אפשר תמיד למלא ידנית.</p></div></div>
+  <div class="ncard c4"><span class="ic" aria-hidden="true">✎</span><div><b>אין תוצר מהשיעור הקודם?</b><p>בכל אפליקציה יש דוגמה מהיסטוריה שאפשר לטעון ולהמשיך ממנה. העבודה נשמרת בדפדפן בלבד, ולכן כדאי להגיש בסוף כל שיעור.</p></div></div>
+ </div>
+</section>
+
+<p class="foot">מדריך למנחה · עודכן לשיעורים 1–10 · השיעורים הבאים יתווספו בהמשך</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* To add a lesson: add an object to LESSONS with its unit number. A unit with no lessons shows "בקרוב". */
+const UNITS=[
+ {n:1,name:'מבינים: הלומד העצמאי בעידן הבינה',what:'מה זו למידה עצמאית, אילו מיומנויות היא דורשת מהתלמיד, ואיך בינה מלאכותית יכולה לחזק חשיבה במקום להחליף אותה.'},
+ {n:2,name:'מתכננים מסלול למידה עצמאי בסיוע AI',what:'כל משתלם מתכנן מסלול למידה בתחום הדעת שלו, ומשדרג אותו משיעור לשיעור: בחירה, תמיכות ומלווה AI.'},
+ {n:3,name:'מפתחים: בונים סביבת למידה עצמאית ב־Google Classroom',what:'המסלול עובר מתכנון לכיתה פעילה ב־Classroom, מתווספת לו פעילות חקר, ובסוף הנושא בודקים אותו מנקודת מבט התלמיד ומכינים אותו לפיילוט.'},
+ {n:4,name:'מעריכים, משפרים ומטמיעים למידה עצמאית',what:'בין נושא 3 לנושא 4 המשתלם מפעיל את המסלול בכיתה, או בהתנסות מצומצמת, ומתעד תצפיות ומשובים בלי פרטים מזהים של תלמידים. בנושא 4 הוא מנתח את העדויות ומשפר את המסלול. משתלם שעוד לא הפעיל את המסלול עובד על מקרה מדומה.'}
+];
+const LESSONS=[
+ {n:1,u:1,name:'מי מנהל את הלמידה?',app:'',
+  goal:'להבחין בין עבודה לבד לבין למידה עצמאית, ולהכיר את חמשת המרכיבים שלה: מטרה, תכנון, בחירה, בקרה ורפלקציה.',
+  sub:['משימה קיימת שהמשתלם בדק ושדרג בעזרת AI.','תשובה לשאלה: איזה מרכיב הייתם מעבירים לאחריות התלמידים, ומדוע.']},
+ {n:2,u:1,name:'מיומנויות הלומד העצמאי',app:'מאבחנים ומקדמים לומד עצמאי',
+  goal:'לזהות את המיומנויות של לומד עצמאי ואת מעגל הוויסות העצמי, ולבחור תמיכה מתאימה לתלמיד.',
+  sub:['מסמך אחד במשימה: מפת מיומנויות של התלמיד במקרה (״עידו״), דף תכנון אישי לתלמידים, ורפלקציה.']},
+ {n:3,u:1,name:'אני חושב, הבינה מסייעת',app:'חושבים – נעזרים – בודקים',
+  goal:'להתנסות בעצמם בלמידה עצמאית עם AI כמלווה, ולהבחין בין שימוש שמחזק חשיבה לבין שימוש שמחליף אותה.',
+  sub:['הפרוטוקול ״חושבים – נעזרים – בודקים״ במסמך Google Docs.','רפלקציה בשאלת הרפלקציה.']},
+ {n:4,u:2,name:'מתכננים את הדרך: ממטרה למסלול',app:'ממטרה למסלול',
+  goal:'לנסח מטרות ומדדי הצלחה, ולתכנן מסלול של שלושה שלבים לפחות, עם אבני דרך ונקודות בקרה.',
+  task:'שלד מסלול הלמידה שלי',sub:['המסלול במסמך Google Docs.','רפלקציה בשאלת הרפלקציה.']},
+ {n:5,u:2,name:'בוחרים את הדרך, מגיעים לאותה מטרה',app:'משדרגים את מסלול הלמידה',
+  goal:'להוסיף למסלול לוח בחירה עם שתי חלופות לפחות, ושתי שכבות תמיכה: הכוונה לתלמיד שזקוק לה, והעמקה לתלמיד מתקדם.',
+  task:'המסלול המשודרג שלי',sub:['המסלול המשודרג במסמך Google Docs.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשה משיעור 4'},
+ {n:6,u:2,name:'מלווה לחשיבה, לא מכונה לתשובות',app:'בונים ובודקים מלווה AI',
+  goal:'לכתוב פרומפט למלווה AI שמנחה את התלמיד בשאלות וברמזים מדורגים, לבדוק אותו בשני תרחישים ולהגדיר גבולות שימוש.',
+  task:'המלווה שפיתחתי',sub:['הפרומפט, תיעוד שתי הבדיקות וגבולות השימוש, במסמך Google Docs.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשה משיעור 5'},
+ {n:7,u:3,name:'מתכנון למציאות: מקימים את הכיתה העצמאית',app:'ממסלול לכיתה דיגיטלית',
+  goal:'להקים ב־Classroom מסלול של שש תחנות, עם הוראות שהתלמיד מבין בלי הסבר בעל פה, נקודות בקרה ותחנת עזרה.',
+  task:'הכיתה העצמאית שבניתי',sub:['קישור לכיתה, צילום מסך של רצף התחנות והטקסט מהאפליקציה.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשות משיעורים 4, 5 ו־6, אחת אחרי השנייה. אבני הדרך ונקודות הבקרה נמצאות רק בהגשה של שיעור 4.'},
+ {n:8,u:3,name:'חוקרים, מצליבים, מאמתים',app:'בונים פעילות חקר',
+  goal:'לבנות לאחת התחנות פעילות חקר שבה התלמידים משווים שני מקורות לפחות, בודקים טענה של AI ומסיקים מסקנה מנומקת.',
+  task:'פעילות החקר שפיתחתי',sub:['פעילות החקר במסמך Google Docs.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשה משיעור 7'},
+ {n:9,u:3,name:'בעיניים של תלמיד: בודקים, מתקנים ומשפרים',app:'בודקים ומשפרים את המסלול',
+  goal:'לבדוק את המסלול כמו תלמיד שפוגש אותו בפעם הראשונה, בארבע עדשות: נגישות, בהירות, תמיכה וחשיבה. לתקן את הליקויים החשובים ולהכין את המסלול לפיילוט.',
+  task:'המסלול המשופר שלי',sub:['קישור לכיתה המשופרת ורשימת תיקונים: מה תוקן, ומה נותר לבדוק לפני הפיילוט.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשות משיעורים 7 ו־8'},
+ {n:10,u:4,name:'מה באמת קרה בלמידה? מעדויות לתובנות',app:'מפענחים את הלמידה',
+  goal:'לנתח עדויות מההתנסות במסלול, או ממקרה מדומה: לזהות הצלחות וחסמים, לבדוק פרשנויות של AI מול העדויות, ולבחור שינוי אחד שאפשר לבדוק.',
+  task:'מפת ההצלחות והחסמים שלי',sub:['מפת הצלחות וחסמים, הפרשנויות שנבדקו והחלטת שיפור אחת.','רפלקציה בשאלת הרפלקציה.'],paste:'ההגשה משיעור 9 (לא חובה). בשלב הראשון בוחרים בין התנסות אמיתית למקרה מדומה.'}
+];
+const TOTAL=12;
+const unitOf=n=>{const l=LESSONS.find(x=>x.n===n);return l?l.u:4};
+let filter='all',allOpen=false;const open=new Set();
+
+/* route strip */
+$('#stops').innerHTML=Array.from({length:TOTAL},(_,i)=>{const n=i+1,l=LESSONS.find(x=>x.n===n);
+ return '<button class="stop c'+(l?l.u:0)+'" data-stop="'+n+'"'+(l?'':' disabled')+' aria-label="'+(l?'שיעור '+n+': '+esc(l.name):'שיעור '+n+': יתווסף בהמשך')+'"><span class="n">'+n+'</span><small>'+(l?'נושא '+l.u:'בקרוב')+'</small></button>'}).join('');
+$('#legend').innerHTML=UNITS.map(u=>'<span class="c'+u.n+'"><i></i>'+'נושא '+u.n+' · '+esc(u.name)+'</span>').join('');
+$$('[data-stop]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.stop;filter='all';open.add(n);render();
+ const el=document.getElementById('lesson-'+n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.querySelector('.l-btn').focus({preventScroll:true})}}));
+
+/* filter tabs */
+$('#tabs').innerHTML='<button class="tab" data-u="all">הכול</button>'+UNITS.map(u=>'<button class="tab c'+u.n+'" data-u="'+u.n+'">נושא '+u.n+'</button>').join('');
+$$('#tabs [data-u]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.u;render()}));
+$('#toggleAll').addEventListener('click',()=>{allOpen=!allOpen;LESSONS.forEach(l=>allOpen?open.add(l.n):open.delete(l.n));render()});
+
+function lessonHtml(l){const o=open.has(l.n);
+ return '<article class="lesson c'+l.u+'" id="lesson-'+l.n+'" data-open="'+o+'">'+
+  '<button class="l-btn" data-l="'+l.n+'" aria-expanded="'+o+'" aria-controls="lb-'+l.n+'"><span class="l-num">'+l.n+'</span><span class="l-titles"><b>'+esc(l.name)+'</b>'+(l.app?'<span>האפליקציה: '+esc(l.app)+'</span>':'')+'</span><span class="chev" aria-hidden="true">⌄</span></button>'+
+  '<div class="l-body" id="lb-'+l.n+'"'+(o?'':' hidden')+'>'+
+   (l.paste?'<div class="box paste"><span aria-hidden="true">⇩</span><span><b>בפתיחת השיעור מדביקים:</b> '+esc(l.paste)+'</span></div>':'')+
+   '<div class="box goal"><h3>המטרה</h3><p>'+esc(l.goal)+'</p></div>'+
+   '<div class="box sub"><h3>מה מגישים ב־Classroom</h3>'+(l.task?'<p>משימה <span class="task">״'+esc(l.task)+'״</span></p>':'')+'<ul>'+l.sub.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
+  '</div></article>'}
+function render(){
+ $$('#tabs [data-u]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===filter)));
+ $('#units').innerHTML=UNITS.filter(u=>filter==='all'||String(u.n)===filter).map(u=>{const ls=LESSONS.filter(l=>l.u===u.n),range=ls.length?'שיעורים '+ls[0].n+(ls.length>1?'–'+ls[ls.length-1].n:''):'';
+  return '<section class="unit c'+u.n+'" aria-labelledby="uh'+u.n+'"><div class="unit-head"><span class="badge" aria-hidden="true">'+u.n+'</span><div><span class="meta">נושא '+u.n+(range?' · '+range:'')+'</span><h2 id="uh'+u.n+'">'+esc(u.name)+'</h2>'+(u.what?'<p class="what">'+esc(u.what)+'</p>':'')+'</div></div>'+
+   (ls.length?'<div class="lessons">'+ls.map(lessonHtml).join('')+'</div>':'<div class="soon">השיעורים של נושא זה יתווספו בהמשך.</div>')+(u.n===4&&ls.length&&ls[ls.length-1].n<TOTAL?'<p class="note">שיעורים '+(ls[ls.length-1].n+1)+'–'+TOTAL+' יתווספו בהמשך.</p>':'')+'</section>'}).join('');
+ $$('[data-l]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.l;open.has(n)?open.delete(n):open.add(n);
+  const a=b.closest('.lesson'),o=open.has(n);a.dataset.open=o;b.setAttribute('aria-expanded',o);a.querySelector('.l-body').hidden=!o;syncAll()}));
+ syncAll()}
+function syncAll(){allOpen=LESSONS.every(l=>open.has(l.n));$('#toggleAll').textContent=allOpen?'סגירת כל השיעורים':'פתיחת כל השיעורים'}
+
+/* flow chain */
+$('#chain').innerHTML=LESSONS.filter(l=>l.n>=4).map((l,i,a)=>'<div class="ch c'+l.u+'"><b>שיעור '+l.n+'</b><span>'+esc(l.task||'')+'</span></div>'+(i<a.length-1?'<span class="arrow" aria-hidden="true">←</span>':'')).join('');
+render();
+}
+</script>
+</body>
+</html>
